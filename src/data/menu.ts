@@ -7,8 +7,18 @@ import type {
   ToppingOption,
 } from '../types/shop';
 
-export const HERO_IMAGE = '/src/assets/images/hero_coffee_tea_bar_1796905478621.jpg';
-export const INTERIOR_IMAGE = '/src/assets/images/cafe_interior_story_1796905480859.jpg';
+const BASE_URL =
+  typeof import.meta.env !== 'undefined' && import.meta.env.BASE_URL
+    ? import.meta.env.BASE_URL
+    : '/';
+
+function assetUrl(relativePath: string): string {
+  const cleanBase = BASE_URL.endsWith('/') ? BASE_URL : `${BASE_URL}/`;
+  return `${cleanBase}${relativePath.replace(/^\//, '')}`;
+}
+
+export const HERO_IMAGE = assetUrl('src/assets/images/hero_coffee_tea_bar_1796905478621.jpg');
+export const INTERIOR_IMAGE = assetUrl('src/assets/images/cafe_interior_story_1796905480859.jpg');
 
 export const LARGE_SIZE_SURCHARGE = 10000;
 export const FREE_DELIVERY_THRESHOLD = 150000;
@@ -76,7 +86,7 @@ export const MENU_ITEMS: MenuItem[] = [
       'Cốt phin Robusta mật ong Buôn Ma Thuột chiết xuất chậm, phủ lớp kem muối biển đánh mịn và bột cacao nguyên chất.',
     tastingNotes: 'Cacao đậm · Kem muối mặn dịu · Hậu ngọt caramel',
     originNote: 'Rang vừa tại Đà Lạt',
-    image: '/src/assets/images/drink_salted_coffee_1796905479178.jpg',
+    image: assetUrl('src/assets/images/drink_salted_coffee_1796905479178.jpg'),
     featured: true,
     customizable: true,
     allowHot: true,
@@ -93,7 +103,7 @@ export const MENU_ITEMS: MenuItem[] = [
       'Arabica Cầu Đất ủ lạnh suốt 18 giờ cho vị sạch và thanh, kết hợp cam vàng sấy dẻo cùng hương thảo tươi.',
     tastingNotes: 'Cam chín · Hương thảo · Thanh mát không gắt',
     originNote: 'Arabica Cầu Đất 1.500m',
-    image: '/src/assets/images/drink_cold_brew_orange_1796905477056.jpg',
+    image: assetUrl('src/assets/images/drink_cold_brew_orange_1796905477056.jpg'),
     featured: true,
     customizable: true,
     allowHot: false,
@@ -110,7 +120,7 @@ export const MENU_ITEMS: MenuItem[] = [
       'Lá Ô Long Tứ Quý Bảo Lộc sao than nhẹ, ủ tươi từng mẻ cùng sữa thanh trùng và trân châu nấu đường mía đen dẻo mềm.',
     tastingNotes: 'Hương trà rang · Sữa béo nhẹ · Trân châu đường đen',
     originNote: 'Trà Ô Long Bảo Lộc',
-    image: '/src/assets/images/drink_oolong_boba_1796905500863.jpg',
+    image: assetUrl('src/assets/images/drink_oolong_boba_1796905500863.jpg'),
     featured: true,
     customizable: true,
     allowHot: true,
@@ -127,7 +137,7 @@ export const MENU_ITEMS: MenuItem[] = [
       'Bột Matcha nghiền đá vụ xuân từ Uji (Kyoto) đánh tay bằng chổi chasen, cân bằng với sữa tươi lạnh và lớp kem phô mai mịn.',
     tastingNotes: 'Umami thanh · Kem phô mai ngậy · Hậu trà xanh',
     originNote: 'Matcha Uji Ceremonial',
-    image: '/src/assets/images/drink_matcha_cheese_1796905505191.jpg',
+    image: assetUrl('src/assets/images/drink_matcha_cheese_1796905505191.jpg'),
     featured: true,
     customizable: true,
     allowHot: true,
