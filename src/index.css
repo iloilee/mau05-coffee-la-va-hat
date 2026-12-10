@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #141210;
+  --bg-surface: #1E1B18;
+  --bg-elevated: #24201C;
+  --bg-subtle: #28241F;
+  --bg-header: rgba(20, 18, 16, 0.88);
+  --text-ink: #F4EFE6;
+  --text-muted: #B8AEA0;
+  --border-hairline: #302B25;
+  --border-strong: rgba(244, 239, 230, 0.28);
+  --accent-main: #C88A4B;
+  --accent-hover: #D69B5E;
+  --accent-ink: #141210;
+  --accent-soft: rgba(200, 138, 75, 0.14);
+  --text-danger: #F87171;
+  --backdrop-scrim: rgba(7, 6, 5, 0.76);
+  --ease-architectural: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-subtle: var(--bg-subtle);
+  --color-header: var(--bg-header);
+  --color-ink: var(--text-ink);
+  --color-muted: var(--text-muted);
+  --color-hairline: var(--border-hairline);
+  --color-strong-border: var(--border-strong);
+  --color-accent: var(--accent-main);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--text-danger);
+  --color-scrim: var(--backdrop-scrim);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: var(--text-ink);
+    background-color: var(--bg-canvas);
+  }
+
+  body {
+    letter-spacing: 0.008em;
+    background-image: radial-gradient(
+      ellipse 80% 45% at 50% 0%,
+      rgba(200, 138, 75, 0.055),
+      transparent 70%
+    );
+    background-repeat: no-repeat;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-main);
+    outline-offset: 2px;
+  }
+}
+
+/* Choreographed GPU-composited animations */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroPhotoSettle {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cartBump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.07);
+  }
+  70% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-hero-rise {
+  opacity: 0;
+  animation: heroRise 620ms var(--ease-architectural) forwards;
+}
+
+.animate-hero-photo {
+  opacity: 0;
+  animation: heroPhotoSettle 760ms var(--ease-architectural) 120ms forwards;
+}
+
+.animate-cart-bump {
+  animation: cartBump 340ms var(--ease-architectural);
+}
+
+.animate-toast-in {
+  animation: toastSlideIn 280ms var(--ease-architectural) forwards;
+}
+
+/* Scroll reveal transition classes */
+.reveal-hidden {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 540ms var(--ease-architectural),
+    transform 540ms var(--ease-architectural);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-rise,
+  .animate-hero-photo,
+  .animate-toast-in,
+  .reveal-hidden,
+  .reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

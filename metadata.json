@@ -1,0 +1,6 @@
+{
+  "name": "Lá & Hạt — Cà Phê & Trà Sữa Thủ Công",
+  "description": "Quán cà phê đặc sản rang mới mỗi sáng và trà sữa ô long ủ chậm tại Sài Gòn. Đặt món tuỳ chỉnh mức đường, mức đá, topping và đặt bàn trực tuyến.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
